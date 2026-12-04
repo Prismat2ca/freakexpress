@@ -1,14 +1,14 @@
 package me.prismatica.freakexpress.compat;
 
 import de.maxhenkel.voicechat.api.VoicechatApi;
+import de.maxhenkel.voicechat.api.VoicechatConnection;
 import de.maxhenkel.voicechat.api.VoicechatPlugin;
 import de.maxhenkel.voicechat.api.VoicechatServerApi;
-import de.maxhenkel.voicechat.api.events.CreateGroupEvent;
-import de.maxhenkel.voicechat.api.events.EventRegistration;
-import de.maxhenkel.voicechat.api.events.JoinGroupEvent;
-import de.maxhenkel.voicechat.api.events.VoicechatServerStartedEvent;
+import de.maxhenkel.voicechat.api.events.*;
 
 import me.prismatica.freakexpress.FreakExpress;
+import me.prismatica.freakexpress.effect.ModEffects;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.text.Text;
 import org.jetbrains.annotations.Nullable;
 
@@ -39,15 +39,13 @@ public class FreakExpressVoicePlugin implements VoicechatPlugin {
     public static VoicechatServerApi SERVER_API;
 
 
-    public static HashMap<Integer, UUID> CHANNELLIST = new HashMap<>();
-    public static HashMap<Text, UUID> NAMELIST = new HashMap<>();
+
 
 
     @Override
     public void registerEvents(EventRegistration registration) {
-        registration.registerEvent(VoicechatServerStartedEvent.class, this::onServerStarted,100);
-        registration.registerEvent(CreateGroupEvent.class,this::createGroup);
-        registration.registerEvent(JoinGroupEvent.class,this::joinGroup);
+        //registration.registerEvent(VoicechatServerStartedEvent.class, this::onServerStarted,100);
+        registration.registerEvent(MicrophonePacketEvent.class, this::onMicPacket);
 
     }
 
@@ -62,6 +60,17 @@ public class FreakExpressVoicePlugin implements VoicechatPlugin {
 
     private void onServerStarted(VoicechatServerStartedEvent event) {
 
+
+    }
+
+    private void onMicPacket(MicrophonePacketEvent event) {
+        VoicechatConnection senderConnection = event.getSenderConnection();
+        if (senderConnection == null) {return;}
+        if(senderConnection.getPlayer() instanceof LivingEntity player){
+            if(player.hasStatusEffect(ModEffects.MUTE)){
+                return;
+            }
+        }
 
     }
 }

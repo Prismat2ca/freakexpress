@@ -1,6 +1,2 @@
 {
-  "item.comms.receiver": "Handheld Receiver",
-  "lore.comms.receiver": "An item that can connect to 1 of 16 different voice channels, allowing people to be heard from far away.",
-  "item.comms.calibrated_receiver": "Calibrated Handheld Receiver",
-  "lore.comms.calibrated_receiver": "An item that can be renamed to connect to a custom voice channel, or linked together with another."
-}
+  }
