@@ -1,0 +1,46 @@
+{
+	"schemaVersion": 1,
+	"id": "freakexpress",
+	"version": "${version}",
+	"name": "Freak Express",
+	"description": "Bullshit",
+	"authors": [
+		"PRI5MA/Prismatica"
+	],
+	"contact": {
+		"homepage": "https://modrinth.com/user/PRI5MA",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+    "accessWidener": "freakexpress.accesswidener",
+	"license": "ARR",
+	"icon": "freakexpress/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"me.prismatica.freakexpress.FreakExpress"
+		],
+		"fabric-datagen": [
+			"me.prismatica.freakexpress.FreakExpressDataGenerator"
+		],
+		"client": [
+			"me.prismatica.freakexpress.FreakExpressClient"
+		],
+       "voicechat": [
+        "me.prismatica.freakexpress.compat.FreakExpressVoicePlugin"
+      ]
+	},
+	"mixins": [
+		"freakexpress.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.17.3",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*",
+        "voicechat_api": ">=${voicechat_api_version}"
+
+	},
+	"suggests": {
+		"another-mod": "*"
+	}
+}

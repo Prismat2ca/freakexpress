@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "me.prismatica.freakexpress.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "GameFunctionsMixin",
+    "WatheMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "client": [
+    "BackgroundRendererMixin",
+    "ClientWorldMixin",
+    "GameRendererMixin",
+    "RenderSystemMixin"
+  ]
+}

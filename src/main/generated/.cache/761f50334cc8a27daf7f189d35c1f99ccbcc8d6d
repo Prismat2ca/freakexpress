@@ -1,0 +1,15 @@
+// 1.21.1	2026-02-09T21:38:39.4987805	switchup/Tags for minecraft:item
+0e15ff64ef57ee9535b2ef3f6e698f4baa67e1eb data\minecraft\tags\item\hoes.json
+b068c2b0efffd87dcb9650b21413a10959ac53c0 data\minecraft\tags\item\enchantable\mining.json
+e5beaff49b28417f6d686fac489ff1923667c68d data\minecraft\tags\item\enchantable\foot_armor.json
+a472e65fcabb8c03006d201f090c4adab586c41c data\minecraft\tags\item\enchantable\chest_armor.json
+06f60ae781c167d19469a367a71a335e6de581ee data\minecraft\tags\item\enchantable\head_armor.json
+732e17e65b0f9088258a3ecece149c95c477e78d data\minecraft\tags\item\enchantable\sword.json
+5c15f1f185bca86f2cf7b68ce455f3cc476630f7 data\minecraft\tags\item\shovels.json
+8ccdb4be2468faad3c36661ea38127045861ba95 data\minecraft\tags\item\pickaxes.json
+d86ca52bd3dd06d0be8a70546fd62636abafd753 data\minecraft\tags\item\axes.json
+732e17e65b0f9088258a3ecece149c95c477e78d data\minecraft\tags\item\swords.json
+9c4f9f7281b64779c1c9a9c902cfbfcfc36d7460 data\minecraft\tags\item\enchantable\weapon.json
+9ed74a24ee6518d6038abb1f26d1be1e96a9736d data\minecraft\tags\item\trimmable_armor.json
+f6d0f6246e60880e394031f1faede0261685e43f data\minecraft\tags\item\enchantable\leg_armor.json
+9c35996c3fc4023a300fda1622862a3e75b285ae data\minecraft\tags\item\enchantable\armor.json
