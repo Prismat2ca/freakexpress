@@ -3,6 +3,7 @@ package me.prismatica.freakexpress.mixin;
 import com.mojang.blaze3d.systems.RenderSystem;
 import me.prismatica.freakexpress.effect.ModEffects;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -21,7 +22,7 @@ public class RenderSystemMixin {
     @Inject(method = "setShaderFogEnd",at = @At("HEAD"),cancellable = true)
     private static void setShaderFogEnd(float end, CallbackInfo ci) {
         PlayerEntity player = MinecraftClient.getInstance().player;
-        if(player!=null && player.hasStatusEffect(ModEffects.BLIND)){
+        if(player!=null && player.hasStatusEffect(StatusEffects.BLINDNESS)){
             assertOnRenderThread();
             shaderFogEnd=2f;
             Color color = new Color(0x000000, true);

@@ -7,6 +7,7 @@ import net.minecraft.client.render.Camera;
 import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.util.math.Vec3d;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,17 +18,16 @@ import java.awt.*;
 
 @Mixin(BackgroundRenderer.class)
 public class BackgroundRendererMixin {
+
     @Inject(method = "render",at=@At("TAIL"), cancellable = true)
     private static void applyFog(Camera camera, float tickDelta, ClientWorld world, int viewDistance, float skyDarkness, CallbackInfo ci){
         Entity entity = camera.getFocusedEntity();
-          if (entity instanceof LivingEntity player && player.hasStatusEffect(ModEffects.BLIND)) {
+          if (entity instanceof LivingEntity player && player.hasStatusEffect(StatusEffects.BLINDNESS)) {
 
             Color color = new Color(0x000000, true);
             RenderSystem.clearColor(color.getRed(), color.getGreen(), color.getBlue(), 0.0F);
 
         }
-
-
-
     }
+
 }

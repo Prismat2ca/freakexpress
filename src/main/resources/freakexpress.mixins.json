@@ -14,7 +14,7 @@
   },
   "client": [
     "BackgroundRendererMixin",
-    "ClientWorldMixin",
+    "ClientPlayerEntityMixin",
     "GameRendererMixin",
     "RenderSystemMixin"
   ]

@@ -12,10 +12,9 @@ public class ModEffects {
     public static void registerEffects(){
 
     }
-    public static final RegistryEntry<StatusEffect> BLIND = registerStatusEffect("blind",
-            new BlindEffect(StatusEffectCategory.HARMFUL, 0x36ebab));
+
     public static final RegistryEntry<StatusEffect> MUTE = registerStatusEffect("mute",
-            new BlindEffect(StatusEffectCategory.HARMFUL, 0x36ebab));
+            new MuteEffect(StatusEffectCategory.HARMFUL, 0x36ebab));
 
 
     private static RegistryEntry<StatusEffect> registerStatusEffect(String name, StatusEffect statusEffect) {
